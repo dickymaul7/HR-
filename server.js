@@ -30,6 +30,14 @@ const readResponses = () => {
   }
 };
 
+// Memori cache untuk respon (berguna untuk lingkungan serverless read-only seperti Vercel)
+let inMemoryResponses = [];
+try {
+  inMemoryResponses = readResponses();
+} catch (e) {
+  console.warn('Gagal memuat respon awal ke memori:', e.message);
+}
+
 // Helper to escape CSV cell values
 const escapeCSV = (val) => {
   if (val === undefined || val === null) return '';
@@ -78,10 +86,16 @@ const saveResponsesToCSV = (responses) => {
 // Helper to write responses
 const saveResponse = (newResponse) => {
   try {
-    const responses = readResponses();
-    responses.push(newResponse);
-    fs.writeFileSync(RESPONSES_FILE, JSON.stringify(responses, null, 2), 'utf8');
-    saveResponsesToCSV(responses); // Sinkronisasi otomatis ke CSV
+    inMemoryResponses.push(newResponse);
+    
+    // Tulis ke disk fisik (akan dilewati secara aman di Vercel read-only filesystem)
+    try {
+      fs.writeFileSync(RESPONSES_FILE, JSON.stringify(inMemoryResponses, null, 2), 'utf8');
+      saveResponsesToCSV(inMemoryResponses); // Sinkronisasi otomatis ke CSV
+    } catch (fsError) {
+      console.warn('Penyimpanan disk lokal dilewati (lingkungan serverless / read-only):', fsError.message);
+    }
+    
     return true;
   } catch (error) {
     console.error('Gagal menyimpan respon baru:', error);
@@ -91,7 +105,7 @@ const saveResponse = (newResponse) => {
 
 // Helper to calculate statistics
 const calculateStats = () => {
-  const responses = readResponses();
+  const responses = inMemoryResponses;
   const total = responses.length;
 
   // Inisialisasi struktur statistik
@@ -220,7 +234,11 @@ app.get('/api/stats', (req, res) => {
   res.status(200).json(stats);
 });
 
-// Jalankan Server
-app.listen(PORT, () => {
-  console.log(`Server survei berjalan aktif di http://localhost:${PORT}`);
-});
+// Jalankan Server (hanya jika dijalankan langsung, bukan sebagai modul serverless)
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Server survei berjalan aktif di http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;
