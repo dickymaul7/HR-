@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Survei Kebutuhan Event Offline HR: AI & Employee Development</title>
+  <meta name="description" content="Survei singkat ketertarikan dan preferensi praktisi HR terhadap penyelenggaraan event offline pemanfaatan AI untuk HR.">
+  
+  <!-- Google Fonts: Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Background Glows for Modern Premium Look -->
+  <div class="glow-bg">
+    <div class="glow-sphere glow-purple"></div>
+    <div class="glow-sphere glow-indigo"></div>
+  </div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-wrapper">
+        <i class="fa-solid fa-brain-circuit header-icon"></i>
+        <span class="header-brand">HR <span class="brand-highlight">AI Insights</span></span>
+      </div>
+      <div class="header-badge">
+        <i class="fa-solid fa-users-viewfinder"></i> Offline Event Survey
+      </div>
+    </header>
+
+    <!-- Main Content Card -->
+    <main class="main-card">
+      
+      <!-- Progress Bar (Hidden on thank-you step) -->
+      <div id="progress-bar-container" class="progress-bar-container">
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill" style="width: 25%;"></div>
+        </div>
+        <div class="progress-steps-info">
+          <span id="step-indicator">Langkah 1 dari 3: Profil Responden</span>
+        </div>
+      </div>
+
+      <!-- Form & Step Wizard -->
+      <form id="survey-form">
+        
+        <!-- STEP 1: Profil Responden -->
+        <section id="step-profile" class="step-section active">
+          <!-- Logo Partner Row -->
+          <div class="welcome-logo-row" style="display: flex; margin-bottom: 24px; align-items: center; justify-content: center; background: rgba(0,0,0,0.015); padding: 16px; border-radius: var(--radius-md); border: 1px solid rgba(0,0,0,0.03);">
+            <img src="logo-1.png" alt="Proxsis Academy" style="height: 36px; width: auto; object-fit: contain; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.05));">
+          </div>
+
+          <div class="step-header">
+            <h1 class="step-title">Survei Kebutuhan Event Offline HR</h1>
+            <p class="step-subtitle">Pemanfaatan AI untuk HR & Pengembangan Karyawan</p>
+          </div>
+          
+          <div class="intro-box">
+            <p>Halo Rekan HR! Kami berencana menyelenggarakan event offline interaktif terkait implementasi AI di bidang HR. Survei singkat (2 menit) ini bertujuan untuk memastikan topik dan format event sesuai dengan kebutuhan Anda. Terima kasih atas partisipasinya!</p>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="input-name">Nama Lengkap <span class="required">*</span></label>
+              <div class="input-wrapper">
+                <i class="fa-regular fa-user input-icon"></i>
+                <input type="text" id="input-name" placeholder="Nama Lengkap Anda" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="input-company">Perusahaan / Organisasi <span class="required">*</span></label>
+              <div class="input-wrapper">
+                <i class="fa-regular fa-building input-icon"></i>
+                <input type="text" id="input-company" placeholder="Nama Perusahaan" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="input-job">Jabatan / Role HR <span class="required">*</span></label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-briefcase input-icon"></i>
+                <input type="text" id="input-job" placeholder="Contoh: HR Manager, L&D Staff, HRBP" required>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-footer">
+            <button type="button" class="btn-next btn-primary" id="btn-to-step2">
+              Mulai Kuesioner <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </section>
+
+        <!-- STEP 2: Kuesioner Minat & Kebutuhan -->
+        <section id="step-questions" class="step-section">
+          <div class="step-header">
+            <h2 class="step-title">Preferensi & Kebutuhan</h2>
+            <p class="step-subtitle">Bantu kami merancang materi dan format event yang tepat untuk Anda.</p>
+          </div>
+
+          <!-- Pertanyaan 1: Rating Ketertarikan AI (1-5) -->
+          <div class="survey-question-block">
+            <label class="question-label">
+              1. Seberapa tertarik Anda dengan topik "Pemanfaatan AI untuk HR & Pengembangan Karyawan"? <span class="required">*</span>
+            </label>
+            <div class="rating-container" id="interest-rating-container">
+              <button type="button" class="rating-btn" data-val="1">1</button>
+              <button type="button" class="rating-btn" data-val="2">2</button>
+              <button type="button" class="rating-btn" data-val="3">3</button>
+              <button type="button" class="rating-btn" data-val="4">4</button>
+              <button type="button" class="rating-btn" data-val="5">5</button>
+            </div>
+            <div class="rating-labels">
+              <span>Sangat Tidak Tertarik</span>
+              <span>Sangat Tertarik</span>
+            </div>
+            <input type="hidden" id="input-interest-level" name="interestLevel" required>
+          </div>
+
+          <!-- Pertanyaan 2: Area HR AI -->
+          <div class="survey-question-block">
+            <label class="question-label">
+              2. Area HR mana yang paling ingin Anda eksplorasi dengan AI? <span class="required">*</span>
+            </label>
+            <div class="option-grid">
+              <label class="option-card">
+                <input type="radio" name="hrArea" value="Rekrutmen & Seleksi" required>
+                <div class="option-card-content">
+                  <i class="fa-solid fa-user-plus card-icon"></i>
+                  <span class="card-text">Rekrutmen & Seleksi</span>
+                </div>
+              </label>
+
+              <label class="option-card">
+                <input type="radio" name="hrArea" value="Pengembangan & Pelatihan Karyawan" required>
+                <div class="option-card-content">
+                  <i class="fa-solid fa-graduation-cap card-icon"></i>
+                  <span class="card-text">Pengembangan & Pelatihan</span>
+                </div>
+              </label>
+
+              <label class="option-card">
+                <input type="radio" name="hrArea" value="Performance Management" required>
+                <div class="option-card-content">
+                  <i class="fa-solid fa-chart-line card-icon"></i>
+                  <span class="card-text">Performance Management</span>
+                </div>
+              </label>
+
+              <label class="option-card">
+                <input type="radio" name="hrArea" value="Employee Engagement" required>
+                <div class="option-card-content">
+                  <i class="fa-solid fa-face-smile card-icon"></i>
+                  <span class="card-text">Employee Engagement</span>
+                </div>
+              </label>
+
+              <label class="option-card" id="card-other-area">
+                <input type="radio" name="hrArea" value="Lainnya" required>
+                <div class="option-card-content">
+                  <i class="fa-solid fa-ellipsis card-icon"></i>
+                  <span class="card-text">Lainnya...</span>
+                </div>
+              </label>
+            </div>
+            <!-- Input text tambahan jika memilih Lainnya -->
+            <div id="other-area-input-wrapper" class="input-wrapper sub-input-wrapper hidden">
+              <i class="fa-regular fa-keyboard input-icon"></i>
+              <input type="text" id="input-other-area" placeholder="Tuliskan area HR lainnya...">
+            </div>
+          </div>
+
+          <!-- Pertanyaan 3: Format Event -->
+          <div class="survey-question-block">
+            <label class="question-label">
+              3. Jika ada event offline tentang topik ini, format apa yang paling Anda minati? <span class="required">*</span>
+            </label>
+            <div class="list-options">
+              <label class="list-option-item">
+                <input type="radio" name="eventFormat" value="Workshop hands-on" required>
+                <div class="list-option-indicator"></div>
+                <div class="list-option-details">
+                  <span class="list-option-title">Workshop hands-on</span>
+                  <span class="list-option-desc">Sesi interaktif praktek langsung menggunakan tool AI.</span>
+                </div>
+              </label>
+
+              <label class="list-option-item">
+                <input type="radio" name="eventFormat" value="Seminar & sharing session" required>
+                <div class="list-option-indicator"></div>
+                <div class="list-option-details">
+                  <span class="list-option-title">Seminar & sharing session</span>
+                  <span class="list-option-desc">Mendengarkan kisah sukses implementasi dari praktisi ahli.</span>
+                </div>
+              </label>
+
+              <label class="list-option-item">
+                <input type="radio" name="eventFormat" value="Networking + diskusi panel" required>
+                <div class="list-option-indicator"></div>
+                <div class="list-option-details">
+                  <span class="list-option-title">Networking + diskusi panel</span>
+                  <span class="list-option-desc">Diskusi interaktif sembari memperluas jejaring profesional HR.</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Pertanyaan 4: Kisaran Harga -->
+          <div class="survey-question-block">
+            <label class="question-label">
+              4. Jika event ini berbayar, kisaran harga berapa yang menurut Anda wajar? <span class="required">*</span>
+            </label>
+            <div class="price-options-grid">
+              <label class="price-btn-card">
+                <input type="radio" name="priceRange" value="Gratis" required>
+                <div class="price-btn-content">Gratis</div>
+              </label>
+              <label class="price-btn-card">
+                <input type="radio" name="priceRange" value="<500rb" required>
+                <div class="price-btn-content">&lt; Rp 500.000</div>
+              </label>
+              <label class="price-btn-card">
+                <input type="radio" name="priceRange" value="500rb-1jt" required>
+                <div class="price-btn-content">Rp 500rb - 1jt</div>
+              </label>
+              <label class="price-btn-card">
+                <input type="radio" name="priceRange" value=">1jt" required>
+                <div class="price-btn-content">&gt; Rp 1.000.000</div>
+              </label>
+            </div>
+          </div>
+
+          <div class="step-footer split-buttons">
+            <button type="button" class="btn-prev btn-secondary" id="btn-back-to-step1">
+              <i class="fa-solid fa-arrow-left"></i> Kembali
+            </button>
+            <button type="button" class="btn-next btn-primary" id="btn-to-step3">
+              Lanjut <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </section>
+
+        <!-- STEP 3: Info Lanjutan (Opsional) -->
+        <section id="step-contact" class="step-section">
+          <div class="step-header">
+            <h2 class="step-title">Info Lanjutan & Konfirmasi</h2>
+            <p class="step-subtitle">Hampir selesai! Berikan kontak Anda agar kami dapat mengundang Anda saat event siap dirilis.</p>
+          </div>
+
+          <div class="intro-box info-highlight">
+            <p><i class="fa-solid fa-bell-on"></i> Responden yang meninggalkan kontak akan mendapatkan **prioritas undangan** dan **diskon early bird** khusus saat event resmi diumumkan.</p>
+          </div>
+
+          <!-- Pertanyaan 5: Kebutuhan Pelatihan -->
+          <div class="survey-question-block" style="margin-bottom: 24px;">
+            <label class="question-label">
+              Apakah dalam waktu dekat ini Anda memiliki kebutuhan pelatihan untuk perusahaan/organisasi Anda? <span class="required">*</span>
+            </label>
+            <div class="price-options-grid" style="grid-template-columns: repeat(2, 1fr); margin-bottom: 12px;">
+              <label class="price-btn-card">
+                <input type="radio" name="needsTraining" value="Ya" required>
+                <div class="price-btn-content">Ya</div>
+              </label>
+              <label class="price-btn-card">
+                <input type="radio" name="needsTraining" value="Tidak" required>
+                <div class="price-btn-content">Tidak</div>
+              </label>
+            </div>
+            <!-- Sub-pertanyaan: Pelatihan apa yang diperlukan jika Ya -->
+            <div id="training-type-wrapper" class="form-group sub-input-wrapper hidden">
+              <label for="input-training-type" style="font-size: 13px;">Pelatihan apa yang diperlukan? <span class="required">*</span></label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-chalkboard-user input-icon"></i>
+                <input type="text" id="input-training-type" placeholder="Sebutkan jenis pelatihan yang Anda butuhkan...">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="input-contact">Nomor WhatsApp atau Email <span class="optional-badge">(Opsional)</span></label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-address-book input-icon"></i>
+              <input type="text" id="input-contact" placeholder="Contoh: 0812xxxxxxxx atau email@domain.com">
+            </div>
+            <p class="input-tip">Data Anda aman dan hanya akan digunakan untuk informasi terkait event AI untuk HR ini.</p>
+          </div>
+
+          <div class="step-footer split-buttons">
+            <button type="button" class="btn-prev btn-secondary" id="btn-back-to-step2">
+              <i class="fa-solid fa-arrow-left"></i> Kembali
+            </button>
+            <button type="submit" class="btn-submit btn-primary" id="btn-submit-form">
+              Kirim Jawaban <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </div>
+        </section>
+      </form>
+
+      <!-- STEP 4: Thank You & Real-time Stats (Hidden by default) -->
+      <section id="step-thankyou" class="step-section">
+        <div class="thankyou-hero animate-pop">
+          <div class="success-icon-wrapper">
+            <i class="fa-solid fa-circle-check"></i>
+          </div>
+          <h1 class="step-title text-center">Terima Kasih!</h1>
+          <p class="step-subtitle text-center">Jawaban Anda berhasil kami simpan.</p>
+          <p class="thankyou-p text-center">Masukan Anda sangat berharga bagi kami dalam menyusun detail event offline HR AI agar berdampak maksimal.</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Dashboard Statistik Terkini -->
+        <div class="stats-dashboard">
+          <h3 class="dashboard-title"><i class="fa-solid fa-chart-simple"></i> Sentimen Partisipan Lain</h3>
+          <p class="dashboard-subtitle">Berikut adalah akumulasi respon sementara dari seluruh praktisi HR yang telah berpartisipasi:</p>
+          
+          <div class="total-voters-badge">
+            Total Partisipan: <strong id="stats-total-count">0</strong> HR Professionals
+          </div>
+
+          <!-- Stat 1: Rata-rata Skor Minat -->
+          <div class="stat-card-glow">
+            <div class="stat-meta">
+              <span class="stat-label">Rata-rata Tingkat Ketertarikan Topik AI</span>
+              <span class="stat-value" id="stats-avg-interest">0.0 / 5.0</span>
+            </div>
+            <div class="stars-display" id="stats-stars-container">
+              <!-- rendered dynamic stars -->
+            </div>
+          </div>
+
+          <!-- Stat 2: Area HR AI Terpopuler (Progress bar) -->
+          <div class="stats-card">
+            <h4>Area HR yang Ingin Dieksplorasi</h4>
+            <div class="stats-list" id="stats-hr-areas-list">
+              <!-- dynamically rendered list with CSS progress bars -->
+            </div>
+          </div>
+
+          <!-- Stat 3: Format Event Terfavorit -->
+          <div class="stats-card">
+            <h4>Format Event Offline Terfavorit</h4>
+            <div class="stats-list" id="stats-event-formats-list">
+              <!-- dynamically rendered list with CSS progress bars -->
+            </div>
+          </div>
+
+          <!-- Stat 4: Preferensi Budget/Harga -->
+          <div class="stats-card">
+            <h4>Ekspektasi Budget Event (Wajar)</h4>
+            <div class="stats-list" id="stats-price-ranges-list">
+              <!-- dynamically rendered list with CSS progress bars -->
+            </div>
+          </div>
+
+          <!-- Stat 5: Kebutuhan Pelatihan Organisasi -->
+          <div class="stats-card">
+            <h4>Kebutuhan Pelatihan Organisasi Pendukung</h4>
+            <div class="stats-list" id="stats-needs-training-list">
+              <!-- dynamically rendered list with CSS progress bars -->
+            </div>
+          </div>
+        </div>
+
+        <div class="step-footer-center">
+          <button type="button" class="btn-primary" id="btn-reload-survey">
+            <i class="fa-solid fa-rotate-left"></i> Isi Ulang Survei
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer-brand">
+      <p>&copy; 2026 HR AI Insights. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
